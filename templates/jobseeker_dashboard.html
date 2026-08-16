@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Available Jobs</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        AI-Based Resume Screening and Ranking System
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+
+        <a href="/jobseeker" class="nav-btn active-nav">
+            Available Jobs
+        </a>
+
+        <a href="/my_applications" class="nav-btn">
+            My Applications
+        </a>
+        <!-- Profile Circle -->
+        <div class="profile-menu">
+            <div class="profile-circle" onclick="toggleProfileMenu()">
+                {{ current_username[0]|upper if current_username else '?' }}
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-name">👤 {{ current_username }}</div>
+                <button type="button" class="dropdown-item" onclick="openChangePasswordModal()">🔑 Change Password</button>
+                <a href="/logout" class="dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal-overlay" id="changePasswordModal">
+        <div class="modal-box">
+            <h3>Change Password</h3>
+
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPassword">
+            </div>
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPassword">
+            </div>
+
+            <p id="changePasswordMsg" class="modal-msg"></p>
+
+            <div class="button-group">
+                <button type="button" class="btn-success" onclick="submitChangePassword()">Change</button>
+                <button type="button" class="back-btn" onclick="closeChangePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+
+        <h2 class="page-title">
+            Available Jobs
+        </h2>
+
+        <div class="table-card">
+
+            <table>
+
+                <tr>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Deadline</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for job in jobs %}
+
+                <tr>
+
+                    <td>
+                        {{ job[4] }}
+                    </td>
+
+                    <td>
+                        {{ job[1] }}
+                    </td>
+
+                    <td>
+                        {% if job[5] %}
+                            {% if job[5] < today %}
+                                <span class="deadline-over">{{ job[5] }} (Over)</span>
+                            {% else %}
+                                <span class="deadline-ok">{{ job[5] }}</span>
+                            {% endif %}
+                        {% else %}
+                            <span>No Deadline</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        <!-- View Job Description -->
+                        <a href="/job_details/{{ job[0] }}">
+                            <button class="btn-info">
+                                View Description
+                            </button>
+                        </a>
+
+                        {% if job[0] in applied_dict %}
+
+                            <span class="applied">
+                                ✔ Applied
+                            </span>
+
+                            <a href="/view_score/{{ applied_dict[job[0]] }}">
+                                <button class="btn-info">
+                                    View Analysis
+                                </button>
+                            </a>
+
+                            <a href="/update_resume/{{ job[0] }}">
+                                <button class="btn-warning">
+                                    Update Resume
+                                </button>
+                            </a>
+
+                        {% else %}
+
+                            <a href="/apply/{{ job[0] }}">
+                                <button class="btn-success">
+                                    Apply Now
+                                </button>
+                            </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

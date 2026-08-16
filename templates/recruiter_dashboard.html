@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Recruiter Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        AI-Based Resume Screening and Ranking System
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+
+        <a href="/recruiter" class="nav-btn active-nav">
+            Dashboard
+        </a>
+
+        <a href="/post_job" class="nav-btn">
+            + Post Job
+        </a>
+
+        
+
+        <!-- Profile Circle -->
+        <div class="profile-menu">
+            <div class="profile-circle" onclick="toggleProfileMenu()">
+                {{ current_username[0]|upper if current_username else '?' }}
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-name">👤 {{ current_username }}</div>
+                <button type="button" class="dropdown-item" onclick="openChangePasswordModal()">🔑 Change Password</button>
+                <a href="/logout" class="dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal-overlay" id="changePasswordModal">
+        <div class="modal-box">
+            <h3>Change Password</h3>
+
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPassword">
+            </div>
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPassword">
+            </div>
+
+            <p id="changePasswordMsg" class="modal-msg"></p>
+
+            <div class="button-group">
+                <button type="button" class="btn-success" onclick="submitChangePassword()">Change</button>
+                <button type="button" class="back-btn" onclick="closeChangePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+
+        <h2 class="page-title">
+            Recruiter Dashboard
+        </h2>
+
+        <h3 style="margin-bottom:20px;color:#555;">
+            Your Posted Jobs
+        </h3>
+
+        {% if jobs %}
+
+            {% for job in jobs %}
+
+            <div class="job-card">
+
+                <div class="job-title">
+                    💼 {{ job[1] }}
+                </div>
+
+                <div style="margin-top:8px;color:#4facfe;font-weight:600;">
+                    👥 Applications Received: {{ job[3] }}
+                </div>
+
+                {% if job|length > 4 and job[4] %}
+                <div style="margin-top:8px;color:#777;">
+                    📅 Deadline: {{ job[4] }}
+                </div>
+                {% endif %}
+
+                <div class="job-actions" style="margin-top:15px;">
+
+                    <a href="/results/{{ job[0] }}">
+                        <button class="btn-info">
+                            View Applicants
+                        </button>
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-card">
+
+                <h3>No Jobs Posted Yet</h3>
+
+                <p>
+                    Click the <b>Post Job</b> button to create your first job opening.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

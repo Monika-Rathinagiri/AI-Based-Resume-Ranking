@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Candidate Rankings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="dashboard-page">
+
+<!-- Header -->
+<div class="header">
+    AI-Based Resume Screening and Ranking System
+</div>
+
+<!-- Navbar -->
+<div class="navbar">
+
+    <a href="/recruiter" class="nav-btn">
+        Dashboard
+    </a>
+
+    <a href="/post_job" class="nav-btn">
+        Post Job
+    </a>
+
+    <!-- Profile Circle -->
+    <div class="profile-menu">
+        <div class="profile-circle" onclick="toggleProfileMenu()">
+            {{ current_username[0]|upper if current_username else '?' }}
+        </div>
+
+        <div class="profile-dropdown" id="profileDropdown">
+            <div class="profile-name">👤 {{ current_username }}</div>
+            <button type="button" class="dropdown-item" onclick="openChangePasswordModal()">🔑 Change Password</button>
+            <a href="/logout" class="dropdown-item">🚪 Logout</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-overlay" id="changePasswordModal">
+    <div class="modal-box">
+        <h3>Change Password</h3>
+
+        <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" id="currentPassword">
+        </div>
+
+        <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="newPassword">
+        </div>
+
+        <p id="changePasswordMsg" class="modal-msg"></p>
+
+        <div class="button-group">
+            <button type="button" class="btn-success" onclick="submitChangePassword()">Change</button>
+            <button type="button" class="back-btn" onclick="closeChangePasswordModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Content -->
+<div class="dashboard-container">
+
+    <h2 class="page-title">
+        Candidate Rankings
+    </h2>
+
+    <div class="table-card">
+
+        <table>
+
+            <tr>
+                <th>Rank</th>
+                <th>Candidate</th>
+                <th>ATS Score</th>
+                <th>Skills</th>
+                <th>Experience</th>
+                <th>Education</th>
+                <th>Projects</th>
+                <th>Status</th>
+                <th>Analysis</th>
+                <th>Resume</th>
+            </tr>
+
+            {% for r in results %}
+
+            <tr>
+
+                <td>
+                    <b>{{ loop.index }}</b>
+                </td>
+
+                <td>
+                    {{ r[0] }}
+                </td>
+
+                <td class="
+                {% if r[1] >= 75 %}
+                    high
+                {% elif r[1] >= 50 %}
+                    medium
+                {% else %}
+                    low
+                {% endif %}
+                ">
+                    <b>{{ r[1] }}%</b>
+                </td>
+
+                <td>{{ r[2] }}%</td>
+
+                <td>{{ r[3] }}%</td>
+
+                <td>{{ r[4] }}%</td>
+
+                <td>{{ r[5] }}%</td>
+
+                <td>
+
+                    {% if r[1] >= 75 %}
+
+                    <span class="badge badge-good">
+                        Excellent
+                    </span>
+
+                    {% elif r[1] >= 50 %}
+
+                    <span class="badge badge-average">
+                        Average
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge badge-poor">
+                        Needs Improvement
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if r[3] < 60 %}
+
+                    <span class="weak">
+                        Experience Gap
+                    </span>
+
+                    {% elif r[2] < 60 %}
+
+                    <span class="weak">
+                        Skill Gap
+                    </span>
+
+                    {% elif r[5] < 60 %}
+
+                    <span class="weak">
+                        Project Gap
+                    </span>
+
+                    {% else %}
+
+                    <span class="strong">
+                        Strong Match
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+                    <a href="/view_resume/{{ r[6] }}">
+                        <button class="btn-info">
+                            View Resume
+                        </button>
+                    </a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

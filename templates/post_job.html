@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Post Job</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+.job-form-card{
+    background:white;
+    width:700px;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    margin:30px auto;
+}
+
+.job-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.job-icon{
+    font-size:60px;
+    margin-bottom:10px;
+}
+
+.job-header h2{
+    color:#333;
+    margin-bottom:5px;
+}
+
+.job-header p{
+    color:#777;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#444;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#4facfe;
+    box-shadow:0 0 8px rgba(79,172,254,.3);
+    outline:none;
+}
+
+.form-group textarea{
+    resize:none;
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.button-group button{
+    flex:1;
+}
+
+.post-btn{
+    background:linear-gradient(135deg,#28a745,#20c997);
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+}
+
+.back-btn{
+    background:#6c757d;
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    AI-Based Resume Screening and Ranking System
+</div>
+
+<!-- Navbar -->
+<div class="navbar">
+
+        <a href="/recruiter" class="nav-btn">
+            Dashboard
+        </a>
+
+        <a href="/post_job" class="nav-btn active-nav">
+            Post Job
+        </a>
+
+    
+
+       
+
+    <!-- Profile Circle -->
+    <div class="profile-menu">
+        <div class="profile-circle" onclick="toggleProfileMenu()">
+            {{ current_username[0]|upper if current_username else '?' }}
+        </div>
+
+        <div class="profile-dropdown" id="profileDropdown">
+            <div class="profile-name">👤 {{ current_username }}</div>
+            <button type="button" class="dropdown-item" onclick="openChangePasswordModal()">🔑 Change Password</button>
+            <a href="/logout" class="dropdown-item">🚪 Logout</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-overlay" id="changePasswordModal">
+    <div class="modal-box">
+        <h3>Change Password</h3>
+
+        <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" id="currentPassword">
+        </div>
+
+        <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="newPassword">
+        </div>
+
+        <p id="changePasswordMsg" class="modal-msg"></p>
+
+        <div class="button-group">
+            <button type="button" class="btn-success" onclick="submitChangePassword()">Change</button>
+            <button type="button" class="back-btn" onclick="closeChangePasswordModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="dashboard-container">
+
+    <div class="job-form-card">
+
+        <div class="job-header">
+
+            <div class="job-icon">
+                💼
+            </div>
+
+            <h2>Post New Job</h2>
+
+            <p>Create a job opening and start receiving applications</p>
+
+        </div>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Company Name</label>
+
+                <input
+                    type="text"
+                    name="company"
+                    placeholder="Enter Company Name"
+                    required>
+            </div>
+            <div class="form-group">
+                <label>Job Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Example: Data Scientist"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Job Description</label>
+
+                <textarea
+                    name="description"
+                    rows="8"
+                    placeholder="Enter required skills, qualifications, responsibilities and experience..."
+                    required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Application Deadline</label>
+
+                <input
+                    type="date"
+                    name="deadline"
+                    required>
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit" class="post-btn">
+                    🚀 Post Job
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

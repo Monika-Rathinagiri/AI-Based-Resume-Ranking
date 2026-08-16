@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Job Description</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="header">
+    AI-Based Resume Screening and Ranking System
+</div>
+
+<div class="navbar">
+
+    <a href="/jobseeker" class="nav-btn">
+        Available Jobs
+    </a>
+
+    <a href="/my_applications" class="nav-btn">
+        My Applications
+    </a>
+    <!-- Profile Circle -->
+    <div class="profile-menu">
+        <div class="profile-circle" onclick="toggleProfileMenu()">
+            {{ current_username[0]|upper if current_username else '?' }}
+        </div>
+
+        <div class="profile-dropdown" id="profileDropdown">
+            <div class="profile-name">👤 {{ current_username }}</div>
+            <button type="button" class="dropdown-item" onclick="openChangePasswordModal()">🔑 Change Password</button>
+            <a href="/logout" class="dropdown-item">🚪 Logout</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-overlay" id="changePasswordModal">
+    <div class="modal-box">
+        <h3>Change Password</h3>
+
+        <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" id="currentPassword">
+        </div>
+
+        <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="newPassword">
+        </div>
+
+        <p id="changePasswordMsg" class="modal-msg"></p>
+
+        <div class="button-group">
+            <button type="button" class="btn-success" onclick="submitChangePassword()">Change</button>
+            <button type="button" class="back-btn" onclick="closeChangePasswordModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-container">
+
+    <div class="card">
+
+        <h2>{{ job[0] }}</h2>
+
+        <h3>
+            Company: {{ job[2] }}
+        </h3>
+
+        {% if job|length > 3 and job[3] %}
+        <h3 style="color:#4facfe;">
+            Deadline: {{ job[3] }}
+        </h3>
+        {% endif %}
+
+        <br>
+
+        <p style="white-space: pre-line;">
+            {{ job[1] }}
+        </p>
+
+        <br>
+
+        <a href="/jobseeker">
+            <button class="btn-info">
+                Back to Jobs
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,860 @@
+/* ==========================
+   GLOBAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f7fb;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header{
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:600;
+    letter-spacing:1px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+/* ==========================
+   TOPBAR
+========================== */
+
+.topbar{
+    background:white;
+    padding:12px 30px;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.logout-btn{
+    background:linear-gradient(135deg,#ff4d4d,#cc0000);
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.logout-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(255,0,0,.3);
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+.navbar{
+    width:90%;
+    margin:20px auto;
+    background:white;
+    padding:15px 25px;
+    border-radius:15px;
+    display:flex;
+    justify-content:flex-end; /* Moves all buttons right */
+    align-items:center;
+    gap:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.nav-btn{
+    text-decoration:none;
+    color:#444;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:#eef7ff;
+    color:#007bff;
+}
+
+.active-nav{
+    background:#4facfe;
+    color:white;
+}
+/* ==========================
+   LOGIN / REGISTER
+========================== */
+
+.auth-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.container{
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+
+    width:420px;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.2);
+
+    animation:fadeIn .8s;
+}
+
+.container:hover{
+    transform:translateY(-3px);
+}
+
+h1{
+    text-align:center;
+    color:#222;
+    margin-bottom:10px;
+}
+
+h2{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+input,
+select,
+textarea{
+
+    width:100%;
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    margin-top:5px;
+
+    transition:.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:#4facfe;
+
+    box-shadow:
+    0 0 10px rgba(79,172,254,.4);
+
+    outline:none;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn,
+button{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    margin-top:10px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #4facfe,
+    #00f2fe
+    );
+}
+
+.btn:hover,
+button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 8px 20px rgba(79,172,254,.4);
+}
+
+.btn-success{
+    background:linear-gradient(135deg,#28a745,#20c997);
+}
+
+.btn-info{
+    background:linear-gradient(135deg,#007bff,#00c6ff);
+}
+
+/* ==========================
+   DASHBOARD
+========================== */
+
+.dashboard-container{
+    width:90%;
+    margin:30px auto;
+}
+
+.stats{
+    display:flex;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+
+    flex:1;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card h3{
+    font-size:32px;
+    color:#4facfe;
+}
+
+.stat-card p{
+    color:#666;
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+.card,
+.job-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.card:hover,
+.job-card:hover{
+
+    transform:translateY(-4px);
+}
+
+.job-title{
+    font-size:20px;
+    font-weight:600;
+    color:#222;
+    margin-bottom:10px;
+}
+
+/* ==========================
+   TABLE
+========================== */
+
+.table-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+tr{
+    transition:.3s;
+}
+
+tr:hover{
+    background:#eef7ff;
+}
+
+/* ==========================
+   SCORE COLORS
+========================== */
+
+.high{
+    color:#28a745;
+    font-weight:bold;
+}
+
+.medium{
+    color:#ff9800;
+    font-weight:bold;
+}
+
+.low{
+    color:#dc3545;
+    font-weight:bold;
+}
+
+/* ==========================
+   ATS SCORE PAGE
+========================== */
+
+.score-circle{
+
+    width:200px;
+    height:200px;
+
+    border-radius:50%;
+
+    margin:20px auto;
+
+    background:
+    linear-gradient(
+    135deg,
+    #4facfe,
+    #00f2fe
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:42px;
+    font-weight:bold;
+
+    box-shadow:
+    0 10px 25px rgba(79,172,254,.4);
+}
+
+.bar-container{
+
+    background:#eee;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:15px;
+}
+
+.bar{
+
+    height:24px;
+
+    color:white;
+
+    text-align:right;
+
+    padding-right:10px;
+
+    line-height:24px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #4facfe,
+    #00f2fe
+    );
+
+    animation:grow 1.5s ease;
+}
+
+@keyframes grow{
+
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+}
+
+/* ==========================
+   BADGES
+========================== */
+
+.badge{
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:600;
+}
+
+.good{
+    background:#28a745;
+    color:white;
+}
+
+.avg{
+    background:#ffc107;
+    color:black;
+}
+
+.poor{
+    background:#dc3545;
+    color:white;
+}
+
+/* ==========================
+   FILE UPLOAD
+========================== */
+
+.file-box{
+
+    border:3px dashed #4facfe;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.file-box:hover{
+    background:#eef7ff;
+}
+
+input[type=file]{
+    display:none;
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==========================
+   ATS Analysis Page
+========================== */
+
+.score-card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    margin-bottom:25px;
+}
+
+.score-circle{
+    width:170px;
+    height:170px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#4facfe,#00c6ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:42px;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(79,172,254,0.3);
+}
+
+.score-title{
+    text-align:center;
+    margin-top:15px;
+    font-size:18px;
+    color:#444;
+}
+
+.analysis-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.analysis-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.analysis-box h3{
+    color:#666;
+    margin-bottom:10px;
+}
+
+.analysis-box h2{
+    color:#4facfe;
+    font-size:32px;
+}
+
+.progress-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-top:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.progress-card h3{
+    margin-top:20px;
+    margin-bottom:8px;
+    color:#333;
+}
+
+.progress{
+    width:100%;
+    background:#ececec;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:28px;
+    line-height:28px;
+    text-align:center;
+    color:white;
+    font-weight:600;
+    transition:width 1.5s ease;
+}
+
+.skills-bar{
+    background:#28a745;
+}
+
+.exp-bar{
+    background:#ff9800;
+}
+
+.edu-bar{
+    background:#dc3545;
+}
+
+.project-bar{
+    background:#007bff;
+}
+
+.verdict{
+    text-align:center;
+    margin-top:20px;
+    font-size:24px;
+    font-weight:700;
+}
+
+.good{
+    color:#28a745;
+}
+
+.average{
+    color:#ff9800;
+}
+
+.poor{
+    color:#dc3545;
+}
+
+.suggestion-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-top:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.suggestion-card ul{
+    padding-left:25px;
+}
+
+.suggestion-card li{
+    margin-bottom:12px;
+    color:#444;
+}
+
+@media(max-width:768px){
+
+    .score-circle{
+        width:130px;
+        height:130px;
+        font-size:30px;
+    }
+
+    .analysis-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+    .stats{
+        flex-direction:column;
+    }
+
+    .container{
+        width:95%;
+    }
+
+    .dashboard-container{
+        width:95%;
+    }
+
+    table{
+        font-size:12px;
+    }
+}
+
+/* ==========================
+   APPLIED BADGE
+========================== */
+.applied{
+    color:#28a745;
+    font-weight:600;
+    margin:0 10px;
+}
+
+/* ==========================
+   PROFILE CIRCLE / DROPDOWN
+========================== */
+.profile-menu{
+    position:relative;
+    margin-left:10px;
+}
+
+.profile-circle{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(79,172,254,.4);
+    transition:.3s;
+    user-select:none;
+}
+
+.profile-circle:hover{
+    transform:translateY(-2px);
+}
+
+.profile-dropdown{
+    display:none;
+    position:absolute;
+    right:0;
+    top:52px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    min-width:210px;
+    overflow:hidden;
+    z-index:1000;
+}
+
+.profile-dropdown.show{
+    display:block;
+    animation:fadeIn .25s ease;
+}
+
+.profile-name{
+    padding:14px 18px;
+    font-weight:600;
+    color:#333;
+    border-bottom:1px solid #eee;
+    word-break:break-all;
+}
+
+.dropdown-item{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:12px 18px;
+    background:white;
+    border:none;
+    color:#444;
+    font-weight:500;
+    font-size:14px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.dropdown-item:hover{
+    background:#eef7ff;
+    color:#007bff;
+}
+
+/* ==========================
+   MODAL (Change Password)
+========================== */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.5);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.modal-overlay.show{
+    display:flex;
+}
+
+.modal-box{
+    background:white;
+    width:400px;
+    max-width:90%;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.modal-box h3{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.modal-box .form-group{
+    margin-bottom:18px;
+    text-align:left;
+}
+
+.modal-box .form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#444;
+    font-size:14px;
+}
+
+.modal-box .button-group{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.modal-box .button-group button{
+    flex:1;
+    margin-top:0;
+}
+
+.modal-msg{
+    text-align:center;
+    font-size:13px;
+    min-height:18px;
+    margin-top:5px;
+    font-weight:600;
+}
+
+/* ==========================
+   BUTTON VARIANT
+========================== */
+.btn-warning{
+    background:linear-gradient(135deg,#ff9800,#ffc107);
+}
+
+.deadline-over{
+    color:#dc3545;
+    font-weight:600;
+}
+
+.deadline-ok{
+    color:#28a745;
+    font-weight:600;
+}
+
+/* ==========================
+   DEADLINE NOTICE PAGE
+========================== */
+.deadline-notice{
+    max-width:600px;
+    margin:60px auto;
+    text-align:center;
+}
+
+.deadline-notice .icon{
+    font-size:60px;
+    margin-bottom:15px;
+}

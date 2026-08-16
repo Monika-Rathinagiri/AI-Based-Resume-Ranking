@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Login</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body class="auth-page">
+
+<div class="container">
+
+<h1>AI-Based Resume Screening and Ranking System</h1>
+
+<h2>Login</h2>
+
+<form method="POST">
+
+<div class="form-group">
+
+<label>Username</label>
+
+<input
+type="text"
+id="username"
+name="username"
+onkeyup="validateUsername()">
+
+<p id="userError" class="error"></p>
+
+</div>
+
+<div class="form-group">
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+name="password"
+onkeyup="validatePassword()">
+
+<p id="passError" class="error"></p>
+
+</div>
+
+{% if error %}
+<p class="server-error">{{ error }}</p>
+{% endif %}
+
+<button
+type="submit"
+class="btn btn-primary"
+onclick="return validateForm()">
+
+Login
+
+</button>
+
+<a href="/register">
+
+<button
+type="button"
+class="btn btn-secondary">
+
+Register
+
+</button>
+
+</a>
+
+</form>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='js/script.js') }}"></script>
+
+</body>
+</html>

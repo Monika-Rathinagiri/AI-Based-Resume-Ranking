@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Upload Resume</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        AI-Based Resume Screening and Ranking System
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+
+        <a href="/jobseeker" class="nav-btn">
+            Available Jobs
+        </a>
+
+        <a href="/my_applications" class="nav-btn">
+            My Applications
+        </a>
+
+        <!-- Profile Circle -->
+        <div class="profile-menu">
+            <div class="profile-circle" onclick="toggleProfileMenu()">
+                {{ current_username[0]|upper if current_username else '?' }}
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-name">👤 {{ current_username }}</div>
+                <button type="button" class="dropdown-item" onclick="openChangePasswordModal()">🔑 Change Password</button>
+                <a href="/logout" class="dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal-overlay" id="changePasswordModal">
+        <div class="modal-box">
+            <h3>Change Password</h3>
+
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPassword">
+            </div>
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPassword">
+            </div>
+
+            <p id="changePasswordMsg" class="modal-msg"></p>
+
+            <div class="button-group">
+                <button type="button" class="btn-success" onclick="submitChangePassword()">Change</button>
+                <button type="button" class="back-btn" onclick="closeChangePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="dashboard-container">
+
+        <div class="card" style="max-width:650px;margin:auto;text-align:center;">
+
+            <h2 style="margin-bottom:20px;color:#333;">
+                Upload Your Resume
+            </h2>
+
+            <p style="color:#666;margin-bottom:25px;">
+                Upload your resume to generate ATS analysis and job matching score.
+            </p>
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  onsubmit="return validateFile()">
+
+                <div class="file-box">
+
+                    <div style="font-size:70px;">
+                        📄
+                    </div>
+
+                    <h3 style="margin-top:10px;">
+                        Resume Upload
+                    </h3>
+
+                    <p style="color:#666;">
+                        PDF, DOC, DOCX files only
+                    </p>
+
+                    <br>
+
+                    <input
+                        type="file"
+                        name="resume"
+                        id="fileInput"
+                        accept=".pdf,.doc,.docx"
+                        onchange="showFileName()">
+
+                    <button
+                        type="button"
+                        class="btn-info"
+                        onclick="document.getElementById('fileInput').click()">
+                        Upload
+                    </button>
+
+                    <div id="fileName"
+                         style="margin-top:15px;font-weight:600;color:#444;">
+                        No file selected
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn-success"
+                    style="margin-top:25px;">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+    function showFileName() {
+
+        let input = document.getElementById("fileInput");
+
+        if(input.files.length > 0){
+
+            document.getElementById("fileName").innerHTML =
+                "Selected: " + input.files[0].name;
+
+        } else {
+
+            document.getElementById("fileName").innerHTML =
+                "No file selected";
+        }
+    }
+
+    function validateFile(){
+
+        let input = document.getElementById("fileInput");
+
+        if(input.files.length === 0){
+
+            alert("Please upload a resume before clicking Analyze Resume.");
+
+            return false;
+        }
+
+        return true;
+    }
+
+    </script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

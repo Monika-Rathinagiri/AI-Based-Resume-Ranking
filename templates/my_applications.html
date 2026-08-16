@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>My Applications</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        AI-Based Resume Screening and Ranking System
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+
+        
+
+            <a href="/jobseeker" class="nav-btn">
+                Available Jobs
+            </a>
+
+            <a href="/my_applications" class="nav-btn active-nav">
+                My Applications
+            </a>
+        <!-- Profile Circle -->
+        <div class="profile-menu">
+            <div class="profile-circle" onclick="toggleProfileMenu()">
+                {{ current_username[0]|upper if current_username else '?' }}
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-name">👤 {{ current_username }}</div>
+                <button type="button" class="dropdown-item" onclick="openChangePasswordModal()">🔑 Change Password</button>
+                <a href="/logout" class="dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal-overlay" id="changePasswordModal">
+        <div class="modal-box">
+            <h3>Change Password</h3>
+
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPassword">
+            </div>
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPassword">
+            </div>
+
+            <p id="changePasswordMsg" class="modal-msg"></p>
+
+            <div class="button-group">
+                <button type="button" class="btn-success" onclick="submitChangePassword()">Change</button>
+                <button type="button" class="back-btn" onclick="closeChangePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+
+        <h2 class="page-title">
+            My Applied Jobs
+        </h2>
+
+        <div class="table-card">
+
+            <table>
+
+                <tr>
+                    <th>Job Title</th>
+                    <th>ATS Score</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for a in apps %}
+
+                <tr>
+
+                    <td>{{ a[1] }}</td>
+
+                    <td class="
+                        {% if a[2] >= 75 %}
+                            high
+                        {% elif a[2] >= 50 %}
+                            medium
+                        {% else %}
+                            low
+                        {% endif %}
+                    ">
+                        <b>{{ a[2] }}%</b>
+                    </td>
+
+                    <td>
+
+                        <a href="/view_score/{{ a[0] }}">
+                            <button class="btn-info">
+                                View Analysis
+                            </button>
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

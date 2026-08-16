@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>ATS Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        AI-Based Resume Screening and Ranking System
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+
+        
+            <a href="/jobseeker" class="nav-btn">
+                Available Jobs
+            </a>
+
+            <a href="/my_applications" class="nav-btn active-nav">
+                My Applications
+            </a>
+
+        
+
+            
+
+        <!-- Profile Circle -->
+        <div class="profile-menu">
+            <div class="profile-circle" onclick="toggleProfileMenu()">
+                {{ current_username[0]|upper if current_username else '?' }}
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-name">👤 {{ current_username }}</div>
+                <button type="button" class="dropdown-item" onclick="openChangePasswordModal()">🔑 Change Password</button>
+                <a href="/logout" class="dropdown-item">🚪 Logout</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal-overlay" id="changePasswordModal">
+        <div class="modal-box">
+            <h3>Change Password</h3>
+
+            <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPassword">
+            </div>
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPassword">
+            </div>
+
+            <p id="changePasswordMsg" class="modal-msg"></p>
+
+            <div class="button-group">
+                <button type="button" class="btn-success" onclick="submitChangePassword()">Change</button>
+                <button type="button" class="back-btn" onclick="closeChangePasswordModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+
+        <!-- Score Card -->
+        <div class="score-card">
+
+            <h2 style="text-align:center;">
+                ATS Resume Analysis
+            </h2>
+
+            <div class="score-circle">
+                {{ result.overall }}%
+            </div>
+
+            <div class="score-title">
+                Overall ATS Score
+            </div>
+
+            {% if result.overall >= 75 %}
+            <div class="verdict good">
+                Strong Candidate
+            </div>
+
+            {% elif result.overall >= 50 %}
+            <div class="verdict average">
+                Average Candidate
+            </div>
+
+            {% else %}
+            <div class="verdict poor">
+                Needs Improvement
+            </div>
+            {% endif %}
+
+        </div>
+
+        <!-- ML Score & Job Match -->
+        <div class="analysis-grid">
+
+            <div class="analysis-box">
+                <h3>ML Score</h3>
+                <h2>{{ result.ml_score }}%</h2>
+            </div>
+
+            <div class="analysis-box">
+                <h3>Job Match</h3>
+                <h2>{{ result.job_match }}%</h2>
+            </div>
+
+        </div>
+
+        <!-- Section Scores -->
+        <div class="progress-card">
+
+            <h3>Skills</h3>
+            <div class="progress">
+                <div class="progress-bar skills-bar"
+                     style="width: {{ result.skills }}%">
+                    {{ result.skills }}%
+                </div>
+            </div>
+
+            <h3>Experience</h3>
+            <div class="progress">
+                <div class="progress-bar exp-bar"
+                     style="width: {{ result.experience }}%">
+                    {{ result.experience }}%
+                </div>
+            </div>
+
+            <h3>Education</h3>
+            <div class="progress">
+                <div class="progress-bar edu-bar"
+                     style="width: {{ result.education }}%">
+                    {{ result.education }}%
+                </div>
+            </div>
+
+            <h3>Projects</h3>
+            <div class="progress">
+                <div class="progress-bar project-bar"
+                     style="width: {{ result.projects }}%">
+                    {{ result.projects }}%
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Suggestions -->
+        <div class="suggestion-card">
+
+            <h3>Improvement Suggestions</h3>
+
+            <ul>
+                {% for s in result.suggestions %}
+                    <li>{{ s }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+    </div>
+
+    <script>
+
+    document.querySelectorAll('.progress-bar').forEach(bar => {
+
+        let width = bar.style.width;
+
+        bar.style.width = "0%";
+
+        setTimeout(() => {
+            bar.style.width = width;
+        }, 300);
+
+    });
+
+    </script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
